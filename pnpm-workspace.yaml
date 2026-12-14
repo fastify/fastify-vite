@@ -4,6 +4,10 @@ packages:
   - e2e/*
   - starters/*
 
+allowBuilds:
+  esbuild: false
+  lefthook: true
+
 catalog:
   '@fastify/middie': ^9.3.4
   '@unhead/vue': ^3.4.0
@@ -12,7 +16,7 @@ catalog:
   react-router: ^7.18.2
   tsx: ^4.21.0
   typescript: ^6.0.3
-  vite: ^8.4.3
+  vite: ^8.4.2
   vitest: ^5.1.2
 
 catalogs:
@@ -22,7 +26,7 @@ catalogs:
     eslint-config-prettier: ^10.1.8
     eslint-plugin-vue: ^10.11.0
     globals: ^17.4.0
-    typescript-eslint: ^8.76.0
+    typescript-eslint: ^8.75.0
     vue-eslint-parser: ^10.4.0
   react:
     '@vitejs/plugin-react': ^6.0.1
@@ -37,16 +41,7 @@ catalogs:
     vue: ^3.5.47
     vue-router: ^4.6.4
 
-onlyBuiltDependencies:
-  - lefthook
-
 overrides:
-  '@xmldom/xmldom': '>=0.9.12'
-  css-what: '>=8.1.0'
   esbuild: '>=0.28.1'
   katex: '>=0.18.2'
   vite: '>=8.1.7'
-
-peerDependencyRules:
-  ignoreMissing:
-    - typescript
