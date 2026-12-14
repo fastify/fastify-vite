@@ -186,19 +186,46 @@ describe('setup HMR WebSocket isolation', () => {
     }
   })
 
-  it('respects explicit server.hmr config in vite.config.js', async () => {
-    const root = await createTempSpaApp('export default { server: { hmr: false } }\n')
+  it('keeps isolating Vite HMR upgrades after devServer.restart()', async () => {
+    const root = await createTempSpaApp('export default {}\n')
     const server = Fastify()
+    const externalUpgrades: string[] = []
+    const originalEmit = server.server.emit
+
+    server.server.on('upgrade', (req, socket) => {
+      externalUpgrades.push(req.url ?? '')
+      if (req.url?.startsWith('/ws')) {
+        socket.end(
+          'HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n',
+        )
+      } else {
+        socket.destroy()
+      }
+    })
 
     try {
-      expect(server.server.rawListeners('upgrade')).toHaveLength(0)
       await server.register(fastifyVite, { root, dev: true, spa: true })
       await server.vite.ready()
+      await server.listen({ port: 0, host: '127.0.0.1' })
+      const { port } = server.server.address() as AddressInfo
 
-      expect(server.server.rawListeners('upgrade')).toHaveLength(0)
-      expect(server.vite.devServer!.config.server.hmr).toBe(false)
+      await server.vite.devServer!.restart()
+
+      const token = server.vite.devServer!.config.webSocketToken
+      const hmrResult = await sendUpgradeRequest(port, `/?token=${token}`, 'vite-hmr')
+      expect(hmrResult).toEqual({ statusCode: 101, upgraded: true })
+
+      const pingResult = await sendUpgradeRequest(port, '/', 'vite-ping')
+      expect(pingResult).toEqual({ statusCode: 101, upgraded: true })
+
+      expect(externalUpgrades).toEqual([])
+
+      const customWsResult = await sendUpgradeRequest(port, '/ws')
+      expect(customWsResult).toEqual({ statusCode: 101, upgraded: true })
+      expect(externalUpgrades).toEqual(['/ws'])
     } finally {
       await server.close()
+      expect(server.server.emit).toBe(originalEmit)
       await rm(root, { recursive: true, force: true })
     }
   })

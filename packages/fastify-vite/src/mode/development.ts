@@ -2,12 +2,7 @@ import type { IncomingMessage } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { join, posix, resolve } from 'node:path'
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
-import {
-  createServer,
-  createServerModuleRunner,
-  isRunnableDevEnvironment,
-  type ServerOptions,
-} from 'vite'
+import { createServer, createServerModuleRunner, isRunnableDevEnvironment } from 'vite'
 import middie, { type Handler as MiddieHandler } from '@fastify/middie'
 import type { ClientModule } from '../types/client.ts'
 import type { DevRuntimeConfig } from '../types/options.ts'
@@ -33,32 +28,15 @@ interface LoadedEntryModule {
 }
 
 interface ViteWsOptions {
-  server?: unknown
-  port?: number
   path?: string
 }
 
 type UpgradeListener = (...args: unknown[]) => void
 
-function hasExplicitWsTarget(
-  serverConfig: DevRuntimeConfig['viteConfig']['server'] | undefined,
-): boolean {
-  if (!serverConfig) return false
-  const wsOptions = (serverConfig as { ws?: ViteWsOptions | false }).ws
-  const hmrOptions =
-    typeof serverConfig.hmr === 'object' ? (serverConfig.hmr as ViteWsOptions) : undefined
-  const wsObj = typeof wsOptions === 'object' ? wsOptions : undefined
-
-  return (
-    serverConfig.hmr === false ||
-    wsOptions === false ||
-    wsObj?.server !== undefined ||
-    wsObj?.port !== undefined ||
-    hmrOptions?.server !== undefined ||
-    hmrOptions?.port !== undefined
-  )
-}
-
+/**
+ * Mirrors Vite's `hmrBase` calculation in `createWebSocketServer` (`src/node/server/ws.ts`):
+ * `config.base` joined with `ws.path` (or legacy `hmr.path`).
+ */
 function getHmrBasePath(viteConfig: DevRuntimeConfig['viteConfig']): string {
   const base = viteConfig.base ?? '/'
   const serverConfig = viteConfig.server as
@@ -70,6 +48,11 @@ function getHmrBasePath(viteConfig: DevRuntimeConfig['viteConfig']): string {
   return wsPath ? posix.join(base, wsPath) : base
 }
 
+/**
+ * Mirrors Vite's `hmrServerWsListener` filter in `createWebSocketServer`
+ * (`src/node/server/ws.ts`): only `vite-hmr` and `vite-ping` upgrades whose
+ * pathname matches `hmrBase` belong to Vite's WebSocket server.
+ */
 function isViteHmrUpgrade(req: IncomingMessage, hmrBase: string): boolean {
   const protocol = req.headers['sec-websocket-protocol']
   if (protocol !== 'vite-hmr' && protocol !== 'vite-ping') {
@@ -84,30 +67,34 @@ function isViteHmrUpgrade(req: IncomingMessage, hmrBase: string): boolean {
 }
 
 /**
- * Prevent other `upgrade` listeners on Fastify's server (such as `@fastify/websocket`)
- * from hijacking or closing Vite's HMR WebSocket handshakes, regardless of plugin
- * registration order.
+ * Tracks Vite's own `'upgrade'` listeners via the `hmr.server` proxy passed to
+ * `createServer` (including across `devServer.restart()`, which re-runs
+ * `wsServer.on('upgrade', ...)` and `wsServer.off('upgrade', ...)` on that same
+ * target) and routes matching `vite-hmr` / `vite-ping` upgrades exclusively to
+ * them so plugins like `@fastify/websocket` on `scope.server` do not hijack or
+ * close Vite HMR handshakes, regardless of plugin registration order.
  */
-function isolateViteUpgradeListeners(
+function createIsolatedHmrServer(
   httpServer: FastifyInstance['server'],
   getHmrBase: () => string,
-  viteUpgradeListeners: UpgradeListener[],
-): () => void {
-  if (viteUpgradeListeners.length === 0 || typeof httpServer.emit !== 'function') {
-    return () => {}
+): { hmrServer: FastifyInstance['server']; restore: () => void } {
+  if (typeof httpServer.emit !== 'function') {
+    return { hmrServer: httpServer, restore: () => {} }
   }
 
+  const viteUpgradeListeners = new Set<UpgradeListener>()
   const originalEmit = httpServer.emit
+
   const wrappedEmit: typeof httpServer.emit = function (
     this: FastifyInstance['server'],
     event: string | symbol,
     ...args: unknown[]
   ): boolean {
-    if (event === 'upgrade') {
+    if (event === 'upgrade' && viteUpgradeListeners.size > 0) {
       const req = args[0] as IncomingMessage | undefined
       if (req && isViteHmrUpgrade(req, getHmrBase())) {
         const activeListeners = httpServer.rawListeners('upgrade')
-        const matchingListeners = viteUpgradeListeners.filter((listener) =>
+        const matchingListeners = [...viteUpgradeListeners].filter((listener) =>
           activeListeners.includes(listener),
         )
         if (matchingListeners.length > 0) {
@@ -123,10 +110,35 @@ function isolateViteUpgradeListeners(
 
   httpServer.emit = wrappedEmit
 
-  return () => {
-    if (httpServer.emit === wrappedEmit) {
-      httpServer.emit = originalEmit
-    }
+  const hmrServer = new Proxy(httpServer, {
+    get(target, prop, receiver) {
+      if (prop === 'on' || prop === 'addListener' || prop === 'prependListener') {
+        return (event: string | symbol, listener: UpgradeListener) => {
+          if (event === 'upgrade') viteUpgradeListeners.add(listener)
+          ;(target as NodeJS.EventEmitter)[prop](event, listener)
+          return receiver
+        }
+      }
+      if (prop === 'off' || prop === 'removeListener') {
+        return (event: string | symbol, listener: UpgradeListener) => {
+          if (event === 'upgrade') viteUpgradeListeners.delete(listener)
+          ;(target as NodeJS.EventEmitter)[prop](event, listener)
+          return receiver
+        }
+      }
+      const value = Reflect.get(target, prop, target)
+      return typeof value === 'function' ? value.bind(target) : value
+    },
+  })
+
+  return {
+    hmrServer,
+    restore: () => {
+      viteUpgradeListeners.clear()
+      if (httpServer.emit === wrappedEmit) {
+        httpServer.emit = originalEmit
+      }
+    },
   }
 }
 
@@ -208,46 +220,22 @@ export async function setup(
   }
 
   const httpServer = fastifyViteDecoration.scope?.server
-  const attachToScopeServer =
-    Boolean(httpServer) && !hasExplicitWsTarget(runtimeConfig.viteConfig.server)
-
-  const beforeUpgradeListeners =
-    attachToScopeServer && typeof httpServer.rawListeners === 'function'
-      ? new Set(httpServer.rawListeners('upgrade'))
-      : null
-
-  const serverOptions: ServerOptions = {
-    middlewareMode: true,
-    ...(attachToScopeServer
-      ? {
-          hmr: {
-            server: httpServer,
-          },
-        }
-      : {}),
-  }
+  const { hmrServer, restore: restoreUpgradeEmit } = httpServer
+    ? createIsolatedHmrServer(httpServer, () =>
+        getHmrBasePath(fastifyViteDecoration.devServer?.config ?? runtimeConfig.viteConfig),
+      )
+    : { hmrServer: httpServer, restore: () => {} }
 
   fastifyViteDecoration.devServer = await createServer({
     configFile: runtimeConfig.viteConfig.configFile,
-    server: serverOptions,
+    server: {
+      middlewareMode: true,
+      hmr: {
+        server: hmrServer,
+      },
+    },
     appType: 'custom',
   })
-
-  const viteUpgradeListeners =
-    attachToScopeServer && beforeUpgradeListeners
-      ? (httpServer.rawListeners('upgrade') as UpgradeListener[]).filter(
-          (listener) => !beforeUpgradeListeners.has(listener),
-        )
-      : []
-
-  const restoreUpgradeEmit =
-    attachToScopeServer && httpServer
-      ? isolateViteUpgradeListeners(
-          httpServer,
-          () => getHmrBasePath(fastifyViteDecoration.devServer?.config ?? runtimeConfig.viteConfig),
-          viteUpgradeListeners,
-        )
-      : () => {}
   // Connect.Server implements the middleware handler interface
   fastifyViteDecoration.scope.use(
     fastifyViteDecoration.devServer.middlewares as unknown as MiddieHandler,
