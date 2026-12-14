@@ -1,7 +1,13 @@
+import type { IncomingMessage } from 'node:http'
 import { readFile } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
+import { join, posix, resolve } from 'node:path'
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
-import { createServer, createServerModuleRunner, isRunnableDevEnvironment } from 'vite'
+import {
+  createServer,
+  createServerModuleRunner,
+  isRunnableDevEnvironment,
+  type ServerOptions,
+} from 'vite'
 import middie, { type Handler as MiddieHandler } from '@fastify/middie'
 import type { ClientModule } from '../types/client.ts'
 import type { DevRuntimeConfig } from '../types/options.ts'
@@ -24,6 +30,104 @@ interface HotScope extends FastifyInstance {
 interface LoadedEntryModule {
   default?: ClientModule
   [key: string]: unknown
+}
+
+interface ViteWsOptions {
+  server?: unknown
+  port?: number
+  path?: string
+}
+
+type UpgradeListener = (...args: unknown[]) => void
+
+function hasExplicitWsTarget(
+  serverConfig: DevRuntimeConfig['viteConfig']['server'] | undefined,
+): boolean {
+  if (!serverConfig) return false
+  const wsOptions = (serverConfig as { ws?: ViteWsOptions | false }).ws
+  const hmrOptions =
+    typeof serverConfig.hmr === 'object' ? (serverConfig.hmr as ViteWsOptions) : undefined
+  const wsObj = typeof wsOptions === 'object' ? wsOptions : undefined
+
+  return (
+    serverConfig.hmr === false ||
+    wsOptions === false ||
+    wsObj?.server !== undefined ||
+    wsObj?.port !== undefined ||
+    hmrOptions?.server !== undefined ||
+    hmrOptions?.port !== undefined
+  )
+}
+
+function getHmrBasePath(viteConfig: DevRuntimeConfig['viteConfig']): string {
+  const base = viteConfig.base ?? '/'
+  const serverConfig = viteConfig.server as
+    | (DevRuntimeConfig['viteConfig']['server'] & { ws?: ViteWsOptions | false })
+    | undefined
+  const wsOptions = typeof serverConfig?.ws === 'object' ? serverConfig.ws : undefined
+  const hmrOptions = typeof serverConfig?.hmr === 'object' ? serverConfig.hmr : undefined
+  const wsPath = wsOptions?.path ?? hmrOptions?.path
+  return wsPath ? posix.join(base, wsPath) : base
+}
+
+function isViteHmrUpgrade(req: IncomingMessage, hmrBase: string): boolean {
+  const protocol = req.headers['sec-websocket-protocol']
+  if (protocol !== 'vite-hmr' && protocol !== 'vite-ping') {
+    return false
+  }
+  try {
+    const { pathname } = new URL(req.url ?? '/', 'http://localhost')
+    return pathname === hmrBase
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Prevent other `upgrade` listeners on Fastify's server (such as `@fastify/websocket`)
+ * from hijacking or closing Vite's HMR WebSocket handshakes, regardless of plugin
+ * registration order.
+ */
+function isolateViteUpgradeListeners(
+  httpServer: FastifyInstance['server'],
+  getHmrBase: () => string,
+  viteUpgradeListeners: UpgradeListener[],
+): () => void {
+  if (viteUpgradeListeners.length === 0 || typeof httpServer.emit !== 'function') {
+    return () => {}
+  }
+
+  const originalEmit = httpServer.emit
+  const wrappedEmit: typeof httpServer.emit = function (
+    this: FastifyInstance['server'],
+    event: string | symbol,
+    ...args: unknown[]
+  ): boolean {
+    if (event === 'upgrade') {
+      const req = args[0] as IncomingMessage | undefined
+      if (req && isViteHmrUpgrade(req, getHmrBase())) {
+        const activeListeners = httpServer.rawListeners('upgrade')
+        const matchingListeners = viteUpgradeListeners.filter((listener) =>
+          activeListeners.includes(listener),
+        )
+        if (matchingListeners.length > 0) {
+          for (const listener of matchingListeners) {
+            listener.apply(this, args)
+          }
+          return true
+        }
+      }
+    }
+    return originalEmit.apply(this, [event, ...args] as Parameters<typeof originalEmit>)
+  }
+
+  httpServer.emit = wrappedEmit
+
+  return () => {
+    if (httpServer.emit === wrappedEmit) {
+      httpServer.emit = originalEmit
+    }
+  }
 }
 
 async function loadEntryModulePaths(
@@ -103,16 +207,47 @@ export async function setup(
     await fastifyViteDecoration.scope.register(middie)
   }
 
+  const httpServer = fastifyViteDecoration.scope?.server
+  const attachToScopeServer =
+    Boolean(httpServer) && !hasExplicitWsTarget(runtimeConfig.viteConfig.server)
+
+  const beforeUpgradeListeners =
+    attachToScopeServer && typeof httpServer.rawListeners === 'function'
+      ? new Set(httpServer.rawListeners('upgrade'))
+      : null
+
+  const serverOptions: ServerOptions = {
+    middlewareMode: true,
+    ...(attachToScopeServer
+      ? {
+          hmr: {
+            server: httpServer,
+          },
+        }
+      : {}),
+  }
+
   fastifyViteDecoration.devServer = await createServer({
     configFile: runtimeConfig.viteConfig.configFile,
-    server: {
-      middlewareMode: true,
-      hmr: {
-        server: fastifyViteDecoration.scope.server,
-      },
-    },
+    server: serverOptions,
     appType: 'custom',
   })
+
+  const viteUpgradeListeners =
+    attachToScopeServer && beforeUpgradeListeners
+      ? (httpServer.rawListeners('upgrade') as UpgradeListener[]).filter(
+          (listener) => !beforeUpgradeListeners.has(listener),
+        )
+      : []
+
+  const restoreUpgradeEmit =
+    attachToScopeServer && httpServer
+      ? isolateViteUpgradeListeners(
+          httpServer,
+          () => getHmrBasePath(fastifyViteDecoration.devServer?.config ?? runtimeConfig.viteConfig),
+          viteUpgradeListeners,
+        )
+      : () => {}
   // Connect.Server implements the middleware handler interface
   fastifyViteDecoration.scope.use(
     fastifyViteDecoration.devServer.middlewares as unknown as MiddieHandler,
@@ -180,6 +315,7 @@ export async function setup(
   )
 
   fastifyViteDecoration.scope.addHook('onClose', async () => {
+    restoreUpgradeEmit()
     // Close all runners to clean up HMR event listeners
     if (fastifyViteDecoration.runners) {
       await Promise.all(
