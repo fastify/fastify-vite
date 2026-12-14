@@ -1,5 +1,11 @@
 # @fastify/vite
 
+## 10.0.1
+
+### Patch Changes
+
+- f9c6cf0: Isolate Vite HMR WebSocket upgrades from other server upgrade listeners (such as `@fastify/websocket`) in development mode, including after Vite server restarts.
+
 ## 10.0.0
 
 ### Major Changes
