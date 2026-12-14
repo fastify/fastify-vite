@@ -39,15 +39,25 @@ async function waitForPublishedPackages() {
   for (const pkg of publishedPackages) {
     let found = false
     const spec = `${pkg.name}@${pkg.version}`
+    const url = `https://registry.npmjs.org/${encodeURIComponent(pkg.name)}`
 
     for (let attempt = 1; attempt <= attempts; attempt++) {
       try {
-        const { stdout } = await $`pnpm view ${spec} version`
-        if (stdout.trim() === pkg.version) {
-          console.log(`${spec} is available on npm.`)
-          found = true
-          break
+        const res = await fetch(url, {
+          headers: {
+            Accept: 'application/vnd.npm.install-v1+json',
+            'Cache-Control': 'no-cache',
+          },
+        })
+        if (res.ok) {
+          const data = await res.json()
+          if (data.versions?.[pkg.version]) {
+            console.log(`${spec} is available on npm.`)
+            found = true
+            break
+          }
         }
+        console.log(`${spec} is not available on npm yet; retrying (${attempt}/${attempts}).`)
       } catch {
         console.log(`${spec} is not available on npm yet; retrying (${attempt}/${attempts}).`)
       }
@@ -86,7 +96,21 @@ async function prepForRelease() {
     writeFileSync(join(starterRoot, starter, 'package.json'), JSON.stringify(pkgJSON, null, 2))
   }
   cd(root)
-  await $`pnpm install --no-frozen-lockfile`
+  const attempts = 5
+  const delayMs = 10_000
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    await $`pnpm cache delete '@fastify/*'`
+    try {
+      await $`pnpm install --no-frozen-lockfile`
+      break
+    } catch (err) {
+      if (attempt === attempts) {
+        throw err
+      }
+      console.log(`pnpm install failed; retrying (${attempt}/${attempts}).`)
+      await wait(delayMs)
+    }
+  }
   await $`pnpm format`
   process.exit()
 }

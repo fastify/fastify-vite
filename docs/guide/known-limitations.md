@@ -30,11 +30,7 @@ import FastifyVite from '@fastify/vite'
 const server = Fastify()
 
 // Register middie first - works in both dev and production
-await server.register(middie, {
-  /* options */
-})
+await server.register(middie, {/* options */})
 
-await server.register(FastifyVite, {
-  /* options */
-})
+await server.register(FastifyVite, {/* options */})
 ```

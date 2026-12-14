@@ -13,23 +13,13 @@
     "wait-for-published-packages": "zx package.mjs --wait-for-published-packages"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.2",
-    "lefthook": "^1.11.13",
-    "oxfmt": "^0.55.0",
-    "oxlint": "^1.70.0",
+    "@changesets/cli": "^3.2.0",
+    "lefthook": "^2.3.2",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "vite": "catalog:",
     "vitest": "catalog:",
     "zx": "^8.8.5"
   },
-  "packageManager": "pnpm@10.29.1+sha512.48dae233635a645768a3028d19545cacc1688639eeb1f3734e42d6d6b971afbf22aa1ac9af52a173d9c3a20c15857cfa400f19994d79a2f626fcc73fccda9bbc",
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "lefthook"
-    ],
-    "peerDependencyRules": {
-      "ignoreMissing": [
-        "typescript"
-      ]
-    }
-  }
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
 }
