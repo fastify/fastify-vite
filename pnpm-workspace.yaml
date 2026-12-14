@@ -41,6 +41,12 @@ catalogs:
     vue: ^3.5.47
     vue-router: ^4.6.4
 
+minimumReleaseAgeExclude:
+  - '@fastify/htmx'
+  - '@fastify/react'
+  - '@fastify/vite'
+  - '@fastify/vue'
+
 overrides:
   esbuild: '>=0.28.1'
   katex: '>=0.18.2'
