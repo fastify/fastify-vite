@@ -1,5 +1,16 @@
 # @fastify/react
 
+## 1.2.3
+
+### Patch Changes
+
+- 36031d6: Update runtime dependencies to address security advisories:
+  
+  - `@fastify/vite`: bump `@fastify/static` to `^10.1.12` (resolves `glob`, `minimatch`, and `brace-expansion` advisories)
+  - `@fastify/react`, `@fastify/vue`: bump `devalue` to `^5.9.4` (resolves `devalue` advisories)
+- Updated dependencies [36031d6]
+  - @fastify/vite@10.1.1
+
 ## 1.2.2
 
 ### Patch Changes
