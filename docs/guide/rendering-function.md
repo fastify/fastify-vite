@@ -123,6 +123,7 @@ So once you have `reply.render()` available, which returns `{ element }` as show
 You can pass an object to `reply.html()` with the variables to replace. If you don't, it will implicitly pass `reply.render()` to it.
 
 That is to say, `reply.html()` is the same as `reply.html(reply.render())`.
+
 ::: code-group
 
 ```js {6-11,16} [server.js]

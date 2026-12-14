@@ -188,16 +188,16 @@ export default {
 </html>
 ```
 
-````js [client/pages/index.jsx]
+```js [client/pages/index.jsx]
 import logo from '/assets/logo.svg'
 
-export function getMeta () {
+export function getMeta() {
   return {
-    title: 'Welcome to @fastify/react!'
+    title: 'Welcome to @fastify/react!',
   }
 }
 
-export default function Index () {
+export default function Index() {
   const message = 'Welcome to @fastify/react!'
   return (
     <>
@@ -206,6 +206,7 @@ export default function Index () {
     </>
   )
 }
+```
 :::
 
 [react-base]: https://github.com/fastify/fastify-vite/tree/main/starters/react-base
@@ -243,7 +244,7 @@ The core files of **`@fastify/react`** that make all of that (and a bit more) wo
 │          └── index.jsx
 ├── vite.config.js
 └── package.json
-````
+```
 
 <div style="font-size: 1.2em !important">
 
