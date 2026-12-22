@@ -1,5 +1,11 @@
 # @fastify/vite
 
+## 10.2.0
+
+### Minor Changes
+
+- ea474b3: Allow `reply.html()` to fill template placeholders in SPA mode while keeping the app mount point empty.
+
 ## 10.1.1
 
 ### Patch Changes

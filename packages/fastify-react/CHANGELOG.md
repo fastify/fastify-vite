@@ -1,5 +1,13 @@
 # @fastify/react
 
+## 1.2.4
+
+### Patch Changes
+
+- 2aad18d: Preserve committed route data and metadata when React DevTools inspects `AppRoute`.
+- Updated dependencies [ea474b3]
+  - @fastify/vite@10.2.0
+
 ## 1.2.3
 
 ### Patch Changes
