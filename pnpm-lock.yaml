@@ -1073,8 +1073,8 @@ importers:
         specifier: ^1.2.4
         version: 1.2.4(@types/react@19.3.3)(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@fastify/vite':
-        specifier: ^10.2.0
-        version: 10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: ^10.2.1
+        version: 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@unhead/react':
         specifier: ^2.1.13
         version: 2.1.19(react@19.3.1)
@@ -1131,8 +1131,8 @@ importers:
         specifier: ^1.2.4
         version: 1.2.4(@types/react@19.3.3)(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@fastify/vite':
-        specifier: ^10.2.0
-        version: 10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: ^10.2.1
+        version: 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@unhead/react':
         specifier: ^2.1.13
         version: 2.1.19(react@19.3.1)
@@ -1189,8 +1189,8 @@ importers:
         specifier: ^1.2.4
         version: 1.2.4(@types/react@19.3.3)(fastify@5.12.9)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@fastify/vite':
-        specifier: ^10.2.0
-        version: 10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: ^10.2.1
+        version: 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@unhead/react':
         specifier: ^2.1.13
         version: 2.1.19(react@19.3.1)
@@ -1256,8 +1256,8 @@ importers:
         specifier: ^2.0.2
         version: 2.2.1
       '@fastify/vite':
-        specifier: ^10.2.0
-        version: 10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: ^10.2.1
+        version: 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@fastify/vue':
         specifier: ^2.0.2
         version: 2.0.2(@unhead/vue@3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)))(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue-router@4.6.5(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
@@ -1296,8 +1296,8 @@ importers:
         specifier: ^2.0.2
         version: 2.2.1
       '@fastify/vite':
-        specifier: ^10.2.0
-        version: 10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: ^10.2.1
+        version: 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@fastify/vue':
         specifier: ^2.0.2
         version: 2.0.2(@unhead/vue@3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)))(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue-router@4.6.5(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
@@ -1336,8 +1336,8 @@ importers:
         specifier: ^2.0.2
         version: 2.2.1
       '@fastify/vite':
-        specifier: ^10.2.0
-        version: 10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: ^10.2.1
+        version: 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@fastify/vue':
         specifier: ^2.0.2
         version: 2.0.2(@unhead/vue@3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3)))(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue-router@4.6.5(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))
@@ -2504,8 +2504,8 @@ packages:
   '@fastify/static@10.1.12':
     resolution: {integrity: sha512-D0pmf8OgurIsKiIjxC8ZJP/bCYnUSAiU6PS/se/6Me63UoliAu8FqrzDRX8FdgJMqFMXy45ISlfUZ1Gi6AJnqA==}
 
-  '@fastify/vite@10.2.0':
-    resolution: {integrity: sha512-gXhk4TDahe2M8ZCqxsyFm3IgukiERtZ/AB/cKLQRKik3PkeLLD5kmF28L1MC+mh0G1FhVsTFC9NvzEj//zaK1g==}
+  '@fastify/vite@10.2.1':
+    resolution: {integrity: sha512-4U3NhfDfnshGNmEJW3qVc23L8Kb8ozp4n0LmjMFRdQn6wgPv48yRaW+g9H7dHV1bgMj9KRkEEkyOSe9sRodT1A==}
     peerDependencies:
       fastify: '>=5'
       vite: '>=8.1.7'
@@ -6776,7 +6776,7 @@ snapshots:
 
   '@fastify/react@1.2.4(@types/react@19.3.3)(fastify@5.12.9)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
-      '@fastify/vite': 10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      '@fastify/vite': 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@unhead/react': 2.1.19(react@19.3.1)
       acorn: 8.19.2
       acorn-strip-function: 1.2.0
@@ -6797,7 +6797,7 @@ snapshots:
 
   '@fastify/react@1.2.4(@types/react@19.3.3)(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
-      '@fastify/vite': 10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      '@fastify/vite': 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@unhead/react': 2.1.19(react@19.3.1)
       acorn: 8.19.2
       acorn-strip-function: 1.2.0
@@ -6834,25 +6834,25 @@ snapshots:
       fastq: 1.20.3
       glob: 14.0.9
 
-  '@fastify/vite@10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
+  '@fastify/vite@10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
       '@fastify/deepmerge': 3.2.4
       '@fastify/middie': 9.4.0
       '@fastify/static': 10.1.12
       fastify: 5.12.9
-      fastify-plugin: 5.1.0
+      fastify-plugin: 6.0.1
       fs-extra: 11.4.1
       klaw: 4.1.0
       package-directory: 8.2.0
       vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
 
-  '@fastify/vite@10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
+  '@fastify/vite@10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
       '@fastify/deepmerge': 3.2.4
       '@fastify/middie': 9.4.0
       '@fastify/static': 10.1.12
       fastify: 5.12.9
-      fastify-plugin: 5.1.0
+      fastify-plugin: 6.0.1
       fs-extra: 11.4.1
       klaw: 4.1.0
       package-directory: 8.2.0
@@ -6860,7 +6860,7 @@ snapshots:
 
   '@fastify/vue@2.0.2(@unhead/vue@3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3)))(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue-router@4.6.5(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))':
     dependencies:
-      '@fastify/vite': 10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      '@fastify/vite': 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@unhead/vue': 3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))
       acorn: 8.19.2
       acorn-walk: 8.3.5
@@ -6876,7 +6876,7 @@ snapshots:
 
   '@fastify/vue@2.0.2(@unhead/vue@3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3)))(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue-router@4.6.5(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
-      '@fastify/vite': 10.2.0(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      '@fastify/vite': 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@unhead/vue': 3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(rolldown@1.5.1)(vite@8.4.5(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
       acorn: 8.19.2
       acorn-walk: 8.3.5
