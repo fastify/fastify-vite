@@ -1,6 +1,6 @@
 {
   "name": "@fastify/vite",
-  "version": "10.2.0",
+  "version": "10.2.1",
   "description": "Official Fastify plugin for Vite integration.",
   "keywords": [
     "fastify",
