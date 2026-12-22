@@ -1,5 +1,5 @@
 import { createPath } from 'history'
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { BrowserRouter, StaticRouter, useLocation } from 'react-router'
 import { proxy } from 'valtio'
 import { RouteContext, useRouteContext } from '@fastify/react/client'
@@ -46,23 +46,21 @@ export function AppRoute({ ctxHydration, ctx, children }) {
       </RouteContext.Provider>
     )
   }
-  // Note that on the client, window.route === ctxHydration
-
-  // Indicates whether or not this is a first render on the client
-  ctx.firstRender = window.route.firstRender
-
-  // If running on the client, the server context data
-  // is still available, hydrated from window.route
-  if (ctx.firstRender) {
-    ctx.data = window.route.data
-    ctx.head = window.route.head
-  } else {
-    ctx.data = undefined
-    ctx.head = undefined
-  }
-
   const location = useLocation()
   const path = createPath(location)
+  const committedRoutes = useRef(null)
+  const previous = committedRoutes.current?.get(location)
+  const sameRoute = previous !== undefined && previous.ctx === ctx
+
+  // DevTools can replay this render with an earlier router location. Reuse
+  // data for that location object so inspection does not start a new load.
+  if (sameRoute) {
+    ctx = { ...ctx, data: previous.data, head: previous.head, firstRender: previous.firstRender }
+  } else {
+    ctx.firstRender = window.route.firstRender
+    ctx.data = ctx.firstRender ? window.route.data : undefined
+    ctx.head = ctx.firstRender ? window.route.head : undefined
+  }
 
   // When the next route renders client-side,
   // force it to execute all URMA hooks again
@@ -72,7 +70,7 @@ export function AppRoute({ ctxHydration, ctx, children }) {
   }, [location])
 
   // If we have a getData function registered for this route
-  if (!ctx.data && ctx.getData) {
+  if (!sameRoute && !ctx.data && ctx.getData) {
     try {
       const { pathname, search } = location
       // If not, fetch data from the JSON endpoint
@@ -90,7 +88,7 @@ export function AppRoute({ ctxHydration, ctx, children }) {
   // Note that ctx.loader() at this point will resolve the
   // memoized module, so there's barely any overhead
 
-  if (!ctx.firstRender && ctx.getMeta) {
+  if (!sameRoute && !ctx.firstRender && ctx.getMeta) {
     const updateMeta = async () => {
       const { getMeta } = await ctx.loader()
       ctx.head = await getMeta(ctx)
@@ -99,7 +97,7 @@ export function AppRoute({ ctxHydration, ctx, children }) {
     waitResource(path, 'updateMeta', updateMeta)
   }
 
-  if (!ctx.firstRender && ctx.onEnter) {
+  if (!sameRoute && !ctx.firstRender && ctx.onEnter) {
     const runOnEnter = async () => {
       const { onEnter } = await ctx.loader()
       const updatedData = await onEnter(ctx)
@@ -110,6 +108,14 @@ export function AppRoute({ ctxHydration, ctx, children }) {
     }
     waitResource(path, 'onEnter', runOnEnter)
   }
+
+  const { data, head, firstRender } = ctx
+  useLayoutEffect(() => {
+    if (!sameRoute) {
+      committedRoutes.current ??= new WeakMap()
+      committedRoutes.current.set(location, { ctx, data, head, firstRender })
+    }
+  })
 
   const Layout = layouts[ctx.layout ?? 'default']
 
