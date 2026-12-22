@@ -30,6 +30,26 @@ describe('esm', () => {
     expect(server.vite.devServer).toBeUndefined()
   })
 
+  it.each([true, false])(
+    'should pass per-request template values to reply.html in SPA mode (dev=%s)',
+    async (dev) => {
+      const server = await esmServer(dev, { spa: true })
+      server.get('/', (_, reply) => reply.html({ title: 'Home', element: 'SSR content' }))
+      server.get('/about', (_, reply) => reply.html())
+
+      try {
+        const home = await server.inject('/')
+        expect(home.body).toContain('<title>Home</title>')
+        expect(home.body).not.toContain('SSR content')
+
+        const about = await server.inject('/about')
+        expect(about.body).toContain('<title></title>')
+      } finally {
+        await server.close()
+      }
+    },
+  )
+
   it('should add Reply decorators', async () => {
     const server = await esmServer(true)
     server.get('/', (_, reply) => {

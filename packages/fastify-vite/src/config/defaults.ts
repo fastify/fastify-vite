@@ -37,9 +37,9 @@ export const DefaultConfig: ConfigDefaults = {
   ): Promise<ReplyDotHtmlFunction> {
     const indexHtmlTemplate = await config.createHtmlTemplateFunction(source)
     if (config.spa) {
-      return function () {
+      return function (ctx?: ReplyDotRenderResult) {
         this.type('text/html')
-        this.send(indexHtmlTemplate({ element: '' }))
+        this.send(indexHtmlTemplate({ ...ctx, element: '' }))
         return this
       }
     }

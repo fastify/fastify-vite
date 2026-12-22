@@ -26,9 +26,9 @@ Notice that `createHtmlTemplateFunction()` is not only a utility you can import 
 function createHtmlFunction(source, scope, config) {
   const indexHtmlTemplate = config.createHtmlTemplateFunction(source)
   if (config.spa) {
-    return function () {
+    return function (ctx) {
       this.type('text/html')
-      this.send(indexHtmlTemplate({ element: '' }))
+      this.send(indexHtmlTemplate({ ...ctx, element: '' }))
       return this
     }
   }
@@ -40,6 +40,8 @@ function createHtmlFunction(source, scope, config) {
 }
 ```
 
-Notice that if no parameter is passed to `reply.html()`, it will automatically run `reply.render()` and use its result implicitly.
+With SSR and a render function configured, calling `reply.html()` without arguments runs `reply.render()` and uses its result.
+
+In SPA mode, `reply.html()` skips rendering and leaves `<!-- element -->` empty. You can still set other placeholders per request. For example, `reply.html({ title: 'Home' })` turns `<title><!-- title --></title>` into `<title>Home</title>`. The default template inserts values without HTML escaping, so only pass trusted or appropriately escaped content.
 
 In many cases, it's very likely you'll want to provide your own `createHtmlFunction()` hook through **`@fastify/vite`**'s plugin options. For instance, the [`vue-streaming`](https://github.com/fastify/fastify-vite/tree/main/e2e/vue-streaming) example demonstrates a custom implementation that works with a stream instead of a raw string. And of course the core renders [`@fastify/vue`][fastify-vue] and [`@fastify/react`][fastify-react] have their own implementations as well.
