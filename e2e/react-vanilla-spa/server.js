@@ -14,6 +14,13 @@ export async function main(dev) {
     return reply.html()
   })
 
+  server.get('/custom', (req, reply) => {
+    return reply.html({
+      head: '<title>Custom SPA Page</title><meta name="description" content="Per-request SPA context" />',
+      element: 'SSR content',
+    })
+  })
+
   await server.vite.ready()
   return server
 }
