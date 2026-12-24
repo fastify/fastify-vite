@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
-    "lefthook": "^2.3.2",
+    "lefthook": "^2.3.3",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "vite": "catalog:",
