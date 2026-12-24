@@ -237,8 +237,8 @@ catalogs:
       specifier: ^19.2.4
       version: 19.3.1
     react-router:
-      specifier: ^7.18.2
-      version: 7.18.7
+      specifier: ^7.18.8
+      version: 7.18.8
   vue:
     '@unhead/vue':
       specifier: ^3.4.0
@@ -368,7 +368,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-router:
         specifier: catalog:react
-        version: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       valtio:
         specifier: ^2.3.2
         version: 2.3.2(@types/react@19.3.4)(react@19.3.1)
@@ -402,7 +402,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-router:
         specifier: catalog:react
-        version: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@vitejs/plugin-react':
         specifier: catalog:react
@@ -439,7 +439,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-router:
         specifier: catalog:react
-        version: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       undici:
         specifier: ^7.29.0
         version: 7.30.5
@@ -473,7 +473,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-router:
         specifier: catalog:react
-        version: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@vitejs/plugin-react':
         specifier: catalog:react
@@ -927,7 +927,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-router:
         specifier: catalog:react
-        version: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       valtio:
         specifier: ^2.3.2
         version: 2.3.2(@types/react@19.3.4)(react@19.3.1)
@@ -1097,8 +1097,8 @@ importers:
         specifier: ^19.2.3
         version: 19.3.1(react@19.3.1)
       react-router:
-        specifier: ^7.18.2
-        version: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^7.18.8
+        version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       valtio:
         specifier: ^2.1.4
         version: 2.3.2(@types/react@19.3.4)(react@19.3.1)
@@ -1155,8 +1155,8 @@ importers:
         specifier: ^19.2.3
         version: 19.3.1(react@19.3.1)
       react-router:
-        specifier: ^7.15.1
-        version: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^7.18.8
+        version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       valtio:
         specifier: ^2.1.4
         version: 2.3.2(@types/react@19.3.4)(react@19.3.1)
@@ -1213,8 +1213,8 @@ importers:
         specifier: ^19.2.3
         version: 19.3.1(react@19.3.1)
       react-router:
-        specifier: ^7.15.1
-        version: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^7.18.8
+        version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       valtio:
         specifier: ^2.1.4
         version: 2.3.2(@types/react@19.3.4)(react@19.3.1)
@@ -5082,8 +5082,8 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
-  react-router@7.18.7:
-    resolution: {integrity: sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow==}
+  react-router@7.18.8:
+    resolution: {integrity: sha512-LnPnMZTy6gMR7HWjFAC30coppvwdLOfLgjG0qCkagWg5lc6mwlZngf1UxIW4iONj/DM91q+uttSr4w298Jytsw==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       '@types/react': '>=18'
@@ -6796,7 +6796,7 @@ snapshots:
       mlly: 1.8.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      react-router: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-router: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       valtio: 2.0.0-rc.2(@types/react@19.3.4)(react@19.3.1)
       youch: 3.3.4
     transitivePeerDependencies:
@@ -6817,7 +6817,7 @@ snapshots:
       mlly: 1.8.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      react-router: 7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-router: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       valtio: 2.0.0-rc.2(@types/react@19.3.4)(react@19.3.1)
       youch: 3.3.4
     transitivePeerDependencies:
@@ -9625,7 +9625,7 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-router@7.18.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-router@7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       cookie: 1.1.1
       react: 19.3.1
