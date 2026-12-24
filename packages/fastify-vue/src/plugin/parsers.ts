@@ -3,7 +3,7 @@ import * as acorn from 'acorn'
 import * as walk from 'acorn-walk'
 
 export function parseStateKeys(code: string): string[] {
-  const jsCode = stripTypeScriptTypes(code, { sourceMap: false })
+  const jsCode = stripTypeScriptTypes(code)
   const ast = acorn.parse(jsCode, { sourceType: 'module', ecmaVersion: 2020 })
 
   let objectKeys: string[] = []
