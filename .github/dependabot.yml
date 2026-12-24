@@ -23,7 +23,7 @@ updates:
       interval: 'weekly'
     cooldown:
       default-days: 7
-    versioning-strategy: 'increase-if-necessary'
+    versioning-strategy: 'increase'
     # Handle major version upgrades deliberately; security updates still open PRs across majors.
     ignore:
       - dependency-name: '*'
