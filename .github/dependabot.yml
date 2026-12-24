@@ -24,9 +24,49 @@ updates:
     cooldown:
       default-days: 7
     versioning-strategy: 'increase-if-necessary'
+    # Handle major version upgrades deliberately; security updates still open PRs across majors.
+    ignore:
+      - dependency-name: '*'
+        update-types:
+          - 'version-update:semver-major'
     groups:
+      # Isolate linters and formatters so new diagnostics or 0.x oxfmt changes do not block other updates.
+      linting:
+        applies-to: 'version-updates'
+        patterns:
+          - 'oxfmt'
+          - 'oxlint'
+          - 'eslint*'
+          - '@eslint/*'
+          - 'typescript-eslint'
+          - 'vue-eslint-parser'
+        update-types:
+          - 'minor'
+          - 'patch'
       dependencies:
+        applies-to: 'version-updates'
         dependency-type: 'production'
+        exclude-patterns:
+          - 'oxfmt'
+          - 'oxlint'
+          - 'eslint*'
+          - '@eslint/*'
+          - 'typescript-eslint'
+          - 'vue-eslint-parser'
+        update-types:
+          - 'minor'
+          - 'patch'
       dev-dependencies:
+        applies-to: 'version-updates'
         dependency-type: 'development'
+        exclude-patterns:
+          - 'oxfmt'
+          - 'oxlint'
+          - 'eslint*'
+          - '@eslint/*'
+          - 'typescript-eslint'
+          - 'vue-eslint-parser'
+        update-types:
+          - 'minor'
+          - 'patch'
     open-pull-requests-limit: 10

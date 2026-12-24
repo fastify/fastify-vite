@@ -10,6 +10,7 @@ allowBuilds:
 
 catalog:
   '@fastify/middie': ^9.4.0
+  '@types/node': ^22.20.8
   '@unhead/vue': ^3.4.0
   devalue: ^5.9.4
   fastify: ^5.12.10
