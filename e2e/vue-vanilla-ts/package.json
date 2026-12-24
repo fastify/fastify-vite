@@ -29,6 +29,6 @@
     "typescript-eslint": "catalog:eslint",
     "vite": "catalog:",
     "vue-eslint-parser": "catalog:eslint",
-    "vue-tsc": "^3.2.6"
+    "vue-tsc": "^3.4.3"
   }
 }

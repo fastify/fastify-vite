@@ -27,7 +27,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.1",
     "@types/node": "^22.20.8",
-    "@types/react": "^19.1.2",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^6.0.1",
     "postcss": "^8.5.3",
