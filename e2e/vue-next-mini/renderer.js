@@ -26,7 +26,7 @@ async function createRoute({ handler, errorHandler, route }, scope) {
       return reply.send(
         await route.getServerSideProps({
           req,
-          ky: scope.ky,
+          fetchJSON: scope.fetchJSON,
         }),
       )
     })
@@ -38,7 +38,7 @@ async function createRoute({ handler, errorHandler, route }, scope) {
       async preHandler(req) {
         req.serverSideProps = await route.getServerSideProps({
           req,
-          ky: scope.ky,
+          fetchJSON: scope.fetchJSON,
         })
       },
     }),

@@ -2,17 +2,14 @@
 import Fastify from 'fastify'
 import FastifyVite from '@fastify/vite'
 import renderer from './renderer.js'
-import ky from 'ky-universal'
 
 export async function main(dev) {
   const server = Fastify({ logger: true, ignoreTrailingSlash: true })
 
-  server.decorate(
-    'ky',
-    ky.create({
-      prefixUrl: 'http://localhost:3000/',
-    }),
-  )
+  server.decorate('fetchJSON', async (path) => {
+    const response = await fetch(`http://localhost:3000${path}`)
+    return response.json()
+  })
 
   server.get('/api/todo-list', (_, reply) => {
     reply.send(['Do laundry', 'Respond to emails', 'Write report'])

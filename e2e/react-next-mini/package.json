@@ -13,12 +13,9 @@
     "devalue": "catalog:",
     "fastify": "catalog:",
     "jotai": "^3.1.1",
-    "ky": "^2.3.0",
-    "ky-universal": "^1.0.0",
     "react": "catalog:react",
     "react-dom": "catalog:react",
-    "react-router": "catalog:react",
-    "undici": "^8.14.1"
+    "react-router": "catalog:react"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "catalog:react",

@@ -15,8 +15,6 @@
     "@vue/server-renderer": "^3.5.13",
     "devalue": "catalog:",
     "fastify": "catalog:",
-    "ky": "^2.3.0",
-    "ky-universal": "^1.0.0",
     "vue": "catalog:vue",
     "vue-router": "catalog:vue"
   },
