@@ -21,7 +21,7 @@
     "minipass": "^7.1.2",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "react-router": "^7.15.1",
+    "react-router": "^7.18.8",
     "valtio": "^2.1.4"
   },
   "devDependencies": {
