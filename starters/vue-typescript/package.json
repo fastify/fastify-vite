@@ -13,7 +13,7 @@
     "clean": "rm -rf dist tsconfig.tsbuildinfo"
   },
   "dependencies": {
-    "@fastify/formbody": "^8.0.2",
+    "@fastify/formbody": "^9.0.2",
     "@fastify/one-line-logger": "^2.0.2",
     "@fastify/vite": "^10.2.1",
     "@fastify/vue": "^2.0.2",
@@ -30,7 +30,7 @@
     "postcss-preset-env": "^11.5.1",
     "tailwindcss": "^4.1.1",
     "tsx": "^4.19.4",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vite": "^8.0.16",
     "vue-tsc": "^3.4.3"
   }

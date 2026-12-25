@@ -63,14 +63,14 @@ app.register(FastifyVite, {
   },
 })
 
-// @ts-expect-error - root is managed internally and cannot be overridden
 app.register(FastifyVite, {
   root: process.cwd(),
+  // @ts-expect-error - root is managed internally and cannot be overridden
   fastifyStaticOptions: { root: '/bad' },
 })
 
-// @ts-expect-error - prefix is managed internally and cannot be overridden
 app.register(FastifyVite, {
   root: process.cwd(),
+  // @ts-expect-error - prefix is managed internally and cannot be overridden
   fastifyStaticOptions: { prefix: '/bad' },
 })
