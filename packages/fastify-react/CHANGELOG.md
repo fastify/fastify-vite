@@ -1,5 +1,11 @@
 # @fastify/react
 
+## 1.2.5
+
+### Patch Changes
+
+- 5a6e60e: Upgrade `youch` to v4 and `devalue` to v6.
+
 ## 1.2.4
 
 ### Patch Changes
