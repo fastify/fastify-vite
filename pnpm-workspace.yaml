@@ -30,6 +30,7 @@ catalogs:
     typescript-eslint: ^8.76.0
     vue-eslint-parser: ^10.4.0
   react:
+    '@unhead/react': ^3.5.5
     '@vitejs/plugin-react': ^6.0.1
     react: ^19.2.4
     react-dom: ^19.2.4
