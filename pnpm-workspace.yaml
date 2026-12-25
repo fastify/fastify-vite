@@ -12,7 +12,7 @@ catalog:
   '@fastify/middie': ^9.4.0
   '@types/node': ^22.20.8
   '@unhead/vue': ^3.4.0
-  devalue: ^5.9.4
+  devalue: ^6.0.4
   fastify: ^5.12.10
   react-router: ^7.18.8
   tsx: ^4.21.0
@@ -40,7 +40,7 @@ catalogs:
     '@unhead/vue': ^3.4.0
     '@vitejs/plugin-vue': ^6.0.5
     vue: ^3.5.47
-    vue-router: ^4.6.4
+    vue-router: ^5.7.6
 
 minimumReleaseAgeExclude:
   - '@fastify/htmx'

@@ -79,7 +79,7 @@
     "react-dom": "catalog:react",
     "react-router": "catalog:react",
     "valtio": "^2.3.2",
-    "youch": "^3.3.4"
+    "youch": "^4.1.1"
   },
   "engines": {
     "node": ">=22"
