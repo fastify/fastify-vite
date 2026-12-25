@@ -62,7 +62,7 @@
     "acorn-walk": "^8.3.4",
     "devalue": "catalog:",
     "mlly": "^1.5.0",
-    "youch": "^3.3.4"
+    "youch": "^4.1.1"
   },
   "devDependencies": {
     "@types/node": "catalog:",
@@ -79,7 +79,7 @@
     "@unhead/vue": "^3.0.0",
     "vite": "^8.0.0",
     "vue": "^3.5.0",
-    "vue-router": "^4.0.0"
+    "vue-router": "^4.0.0 || ^5.0.0"
   },
   "peerDependenciesMeta": {
     "vite": {

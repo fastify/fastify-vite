@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import Youch from 'youch'
+import { Youch } from 'youch'
 import type {
   FastifyError,
   FastifyInstance,
@@ -48,10 +48,18 @@ export function createErrorHandler(_: unknown, _scope: FastifyInstance, config: 
   return async (error: FastifyError, req: FastifyRequest, reply: FastifyReply) => {
     req.log.error(error)
     if (config.dev) {
-      const youch = new Youch(error, req.raw)
+      const youch = new Youch()
       reply.code(500)
       reply.type('text/html')
-      reply.send(await youch.toHTML())
+      reply.send(
+        await youch.toHTML(error, {
+          request: {
+            url: req.url,
+            method: req.method,
+            headers: req.headers,
+          },
+        }),
+      )
       return reply
     }
     reply.code(500)
