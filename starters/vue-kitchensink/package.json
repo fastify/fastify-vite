@@ -9,7 +9,7 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "@fastify/formbody": "^8.0.2",
+    "@fastify/formbody": "^9.0.2",
     "@fastify/one-line-logger": "^2.0.2",
     "@fastify/vite": "^10.2.1",
     "@fastify/vue": "^2.0.2",

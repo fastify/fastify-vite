@@ -1,10 +1,10 @@
 <script>
-export async function getServerSideProps({ req, ky }) {
+export async function getServerSideProps({ req, fetchJSON }) {
   if (Math.random() > 0.5) {
     throw new Error('This error was intentionally thrown')
   }
 
-  const todoList = await ky('api/todo-list').json()
+  const todoList = await fetchJSON('/api/todo-list')
   return { item: todoList[req.params.id] }
 }
 </script>

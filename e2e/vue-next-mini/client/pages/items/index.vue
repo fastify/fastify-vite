@@ -1,7 +1,7 @@
 <script>
-export async function getServerSideProps({ ky }) {
+export async function getServerSideProps({ fetchJSON }) {
   return {
-    todoList: await ky('api/todo-list').json(),
+    todoList: await fetchJSON('/api/todo-list'),
   }
 }
 </script>

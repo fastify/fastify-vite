@@ -1,6 +1,6 @@
 <script>
-export async function getServerSideProps({ req, ky }) {
-  const todoList = await ky('api/todo-list').json()
+export async function getServerSideProps({ req, fetchJSON }) {
+  const todoList = await fetchJSON('/api/todo-list')
   return { item: todoList[req.params.id] }
 }
 </script>
