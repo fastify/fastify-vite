@@ -67,7 +67,7 @@
   },
   "dependencies": {
     "@fastify/vite": "workspace:^",
-    "@unhead/react": "^2.1.13",
+    "@unhead/react": "catalog:react",
     "acorn": "^8.14.1",
     "acorn-strip-function": "^1.2.0",
     "acorn-walk": "^8.3.4",

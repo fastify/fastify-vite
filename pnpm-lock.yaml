@@ -227,6 +227,9 @@ catalogs:
       specifier: ^10.4.0
       version: 10.5.1
   react:
+    '@unhead/react':
+      specifier: ^3.5.5
+      version: 3.5.5
     '@vitejs/plugin-react':
       specifier: ^6.0.1
       version: 6.3.1
@@ -349,8 +352,8 @@ importers:
         specifier: workspace:^
         version: link:../../packages/fastify-vite
       '@unhead/react':
-        specifier: ^2.1.13
-        version: 2.1.19(react@19.3.1)
+        specifier: catalog:react
+        version: 3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(react@19.3.1)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       fastify:
         specifier: 'catalog:'
         version: 5.12.10
@@ -881,8 +884,8 @@ importers:
         specifier: workspace:^
         version: link:../fastify-vite
       '@unhead/react':
-        specifier: ^2.1.13
-        version: 2.1.19(react@19.3.1)
+        specifier: catalog:react
+        version: 3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(react@19.3.1)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       acorn:
         specifier: ^8.14.1
         version: 8.19.2
@@ -1064,8 +1067,8 @@ importers:
         specifier: ^10.2.1
         version: 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@unhead/react':
-        specifier: ^2.1.13
-        version: 2.1.19(react@19.3.1)
+        specifier: ^3.5.5
+        version: 3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(react@19.3.1)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       fastify:
         specifier: ^5.12.1
         version: 5.12.9
@@ -1122,8 +1125,8 @@ importers:
         specifier: ^10.2.1
         version: 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@unhead/react':
-        specifier: ^2.1.13
-        version: 2.1.19(react@19.3.1)
+        specifier: ^3.5.5
+        version: 3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(react@19.3.1)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       fastify:
         specifier: ^5.8.5
         version: 5.12.9
@@ -1180,8 +1183,8 @@ importers:
         specifier: ^10.2.1
         version: 10.2.1(fastify@5.12.9)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@unhead/react':
-        specifier: ^2.1.13
-        version: 2.1.19(react@19.3.1)
+        specifier: ^3.5.5
+        version: 3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(react@19.3.1)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       fastify:
         specifier: ^5.8.5
         version: 5.12.9
@@ -3348,6 +3351,18 @@ packages:
     peerDependencies:
       react: '>=18.3.1'
 
+  '@unhead/react@3.5.5':
+    resolution: {integrity: sha512-lfBdLBhAEzxkkg+QMuIoF/cmzzaU2uKWGCeCUzKn8N/cRaPSrMxyJI7fTlr4wKJvEgzoNmFo5b8JsCkiycNLJg==}
+    peerDependencies:
+      react: '>=19.2.4'
+      vite: '>=8.4.5'
+      webpack: '>=5.0.0'
+    peerDependenciesMeta:
+      vite:
+        optional: true
+      webpack:
+        optional: true
+
   '@unhead/vue@3.5.5':
     resolution: {integrity: sha512-hNT6/DL0AIboV0CISNlvuJehnLhITjA6uKRdCrWzAC+kR4eNdxMYkuwmYAQ7cE3giN9H2VZhQlieWPonfaYd2g==}
     peerDependencies:
@@ -5234,8 +5249,8 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  valtio@2.0.0-rc.2:
-    resolution: {integrity: sha512-bRNsvj+oM0i5zxISD9/i1VXd/Poa4YKeeKxiNT6nqrCIDvqcqj4uxLWsuWh65LczH5lKKnJPGEcbauL0XYLatA==}
+  valtio@2.3.2:
+    resolution: {integrity: sha512-YXhWQei9IN/ZDce9rhL3trCq9+vVq8M1gWmKVdP3YSZ2gxsmmNWVbxXwf9yG6ffu/dAvAD91nevg8xirGr4Dhg==}
     engines: {node: '>=12.20.0'}
     peerDependencies:
       '@types/react': '>=18.0.0'
@@ -5246,9 +5261,9 @@ packages:
       react:
         optional: true
 
-  valtio@2.3.2:
-    resolution: {integrity: sha512-YXhWQei9IN/ZDce9rhL3trCq9+vVq8M1gWmKVdP3YSZ2gxsmmNWVbxXwf9yG6ffu/dAvAD91nevg8xirGr4Dhg==}
-    engines: {node: '>=12.20.0'}
+  valtio@3.0.0-alpha.0:
+    resolution: {integrity: sha512-rgdbr+BhXkQ3qq+1J4h3pKEN4uNrmGKQnvCOuSVAOds++QJ1s9NUsxPBSQ4w21+KYHHIWE5B4ZfoCfMh7iIJmg==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
       '@types/react': '>=18.0.0'
       react: '>=18.0.0'
@@ -6322,7 +6337,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-router: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      valtio: 2.0.0-rc.2(@types/react@19.3.4)(react@19.3.1)
+      valtio: 3.0.0-alpha.0(@types/react@19.3.4)(react@19.3.1)
       youch: 3.3.4
     transitivePeerDependencies:
       - '@types/react'
@@ -6343,7 +6358,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-router: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      valtio: 2.0.0-rc.2(@types/react@19.3.4)(react@19.3.1)
+      valtio: 3.0.0-alpha.0(@types/react@19.3.4)(react@19.3.1)
       youch: 3.3.4
     transitivePeerDependencies:
       - '@types/react'
@@ -7279,6 +7294,56 @@ snapshots:
     dependencies:
       react: 19.3.1
       unhead: 2.1.19
+
+  '@unhead/react@3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(react@19.3.1)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
+    dependencies:
+      '@unhead/bundler': 3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(rolldown@1.5.1)(unhead@3.5.5(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      magic-string: 1.4.5
+      oxc-walker: 1.1.1(@oxc-project/types@0.163.0)(rolldown@1.5.1)
+      react: 19.3.1
+      unhead: 3.5.5(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+    optionalDependencies:
+      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - '@farmfe/core'
+      - '@oxc-project/types'
+      - '@rsbuild/core'
+      - '@rspack/core'
+      - '@unhead/cli'
+      - '@vitejs/devtools-kit'
+      - bun-types-no-globals
+      - esbuild
+      - lightningcss
+      - oxc-parser
+      - rolldown
+      - rollup
+      - unloader
+
+  '@unhead/react@3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(react@19.3.1)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
+    dependencies:
+      '@unhead/bundler': 3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(rolldown@1.5.1)(unhead@3.5.5(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      magic-string: 1.4.5
+      oxc-walker: 1.1.1(@oxc-project/types@0.163.0)(rolldown@1.5.1)
+      react: 19.3.1
+      unhead: 3.5.5(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+    optionalDependencies:
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - '@farmfe/core'
+      - '@oxc-project/types'
+      - '@rsbuild/core'
+      - '@rspack/core'
+      - '@unhead/cli'
+      - '@vitejs/devtools-kit'
+      - bun-types-no-globals
+      - esbuild
+      - lightningcss
+      - oxc-parser
+      - rolldown
+      - rollup
+      - unloader
 
   '@unhead/vue@3.5.5(@oxc-project/types@0.163.0)(esbuild@0.28.2)(lightningcss@1.33.0)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@7.1.2))':
     dependencies:
@@ -9439,16 +9504,14 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  valtio@2.0.0-rc.2(@types/react@19.3.4)(react@19.3.1):
+  valtio@2.3.2(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       proxy-compare: 3.0.1
     optionalDependencies:
       '@types/react': 19.3.4
       react: 19.3.1
 
-  valtio@2.3.2(@types/react@19.3.4)(react@19.3.1):
-    dependencies:
-      proxy-compare: 3.0.1
+  valtio@3.0.0-alpha.0(@types/react@19.3.4)(react@19.3.1):
     optionalDependencies:
       '@types/react': 19.3.4
       react: 19.3.1
