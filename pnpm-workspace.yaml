@@ -9,11 +9,11 @@ allowBuilds:
   lefthook: true
 
 catalog:
-  '@fastify/middie': ^9.4.0
-  '@types/node': ^22.20.8
+  '@fastify/middie': ^10.0.0
+  '@types/node': ^24.0.0
   '@unhead/vue': ^3.4.0
   devalue: ^6.0.4
-  fastify: ^5.12.10
+  fastify: ^6.0.0-rc.0
   react-router: ^7.18.8
   tsx: ^4.21.0
   typescript: ^7.1.2
@@ -43,6 +43,10 @@ catalogs:
     vue-router: ^5.7.6
 
 minimumReleaseAgeExclude:
+  # fastify v6 rollout: org packages skip the cooldown so fresh prereleases install right away.
+  - '@fastify/*'
+  - fastify
+  - fastify-plugin
   - '@fastify/htmx'
   - '@fastify/react'
   - '@fastify/vite'
