@@ -19,13 +19,13 @@
     "@fastify/vue": "^2.1.0",
     "@unhead/vue": "^3.4.0",
     "fastify": "^5.12.1",
-    "vue": "^3.5.26",
+    "vue": "^3.5.48",
     "vue-router": "^5.7.6"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.2.2",
     "@types/node": "^22.20.8",
-    "@vitejs/plugin-vue": "^6.0.5",
+    "@vitejs/plugin-vue": "^6.1.2",
     "postcss": "^8.5.23",
     "postcss-preset-env": "^11.5.1",
     "tailwindcss": "^4.1.1",
