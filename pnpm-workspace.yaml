@@ -25,9 +25,9 @@ catalogs:
     '@eslint/js': ^10.0.1
     eslint: ^10.17.0
     eslint-config-prettier: ^10.1.8
-    eslint-plugin-vue: ^10.11.0
+    eslint-plugin-vue: ^10.14.0
     globals: ^17.4.0
-    typescript-eslint: ^8.76.0
+    typescript-eslint: ^8.77.0
     vue-eslint-parser: ^10.4.0
   react:
     '@vitejs/plugin-react': ^6.0.1
