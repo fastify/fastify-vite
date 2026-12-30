@@ -1,5 +1,11 @@
 # @fastify/vite
 
+## 11.0.0-rc.0
+
+### Major Changes
+
+- b8dab6d: Drop support for Node.js 22 (require Node.js `>=24`) and update `@fastify/vite` to require Fastify v6 (`>=6`).
+
 ## 10.2.1
 
 ### Patch Changes

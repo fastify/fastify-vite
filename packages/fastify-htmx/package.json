@@ -1,6 +1,6 @@
 {
   "name": "@fastify/htmx",
-  "version": "0.4.1",
+  "version": "1.0.0-rc.0",
   "description": "The official @fastify/vite renderer for HTMX",
   "keywords": [
     "fastify",
