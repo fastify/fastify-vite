@@ -1,5 +1,16 @@
 # @fastify/vue
 
+## 3.0.0-rc.0
+
+### Major Changes
+
+- b8dab6d: Drop support for Node.js 22 (require Node.js `>=24`) and update `@fastify/vite` to require Fastify v6 (`>=6`).
+
+### Patch Changes
+
+- Updated dependencies [b8dab6d]
+  - @fastify/vite@11.0.0-rc.0
+
 ## 2.1.0
 
 ### Minor Changes
