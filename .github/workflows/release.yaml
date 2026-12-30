@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - v11
   workflow_dispatch:
     inputs:
       prepare_published_packages:
@@ -50,17 +51,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Wait for Published Packages
-        if: steps.changesets.outputs.published == 'true'
+        if: steps.changesets.outputs.published == 'true' && github.ref == 'refs/heads/main'
         env:
           PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.published-packages }}
         run: pnpm wait-for-published-packages
 
       - name: Prepare Published Packages
-        if: steps.changesets.outputs.published == 'true' || (github.event_name == 'workflow_dispatch' && inputs.prepare_published_packages)
+        if: (steps.changesets.outputs.published == 'true' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.prepare_published_packages)
         run: pnpm prep-for-release
 
       - name: Commit Published Package Updates
-        if: steps.changesets.outputs.published == 'true' || (github.event_name == 'workflow_dispatch' && inputs.prepare_published_packages)
+        if: (steps.changesets.outputs.published == 'true' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.prepare_published_packages)
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
