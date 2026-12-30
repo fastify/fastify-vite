@@ -45,10 +45,10 @@
     "test": "pnpm build && vitest run --no-file-parallelism && vitest --typecheck.only --run"
   },
   "dependencies": {
-    "@fastify/deepmerge": "^3.2.4",
+    "@fastify/deepmerge": "^4.0.0",
     "@fastify/middie": "catalog:",
-    "@fastify/static": "^10.1.12",
-    "fastify-plugin": "^6.0.1",
+    "@fastify/static": "^12.0.0-rc.0",
+    "fastify-plugin": "^7.0.0-rc.0",
     "fs-extra": "^11.3.4",
     "klaw": "^4.1.0",
     "package-directory": "^8.2.0"
@@ -63,10 +63,10 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "fastify": ">=5",
+    "fastify": ">=6",
     "vite": ">=6"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   }
 }

@@ -219,7 +219,7 @@ const pluginFn: FastifyPluginCallback<FastifyViteOptions> = (scope, options, don
 }
 
 const fastifyVite = fp(pluginFn, {
-  fastify: '5.x',
+  fastify: '6.x',
   name: '@fastify/vite',
 })
 
