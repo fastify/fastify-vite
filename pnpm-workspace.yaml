@@ -26,11 +26,11 @@ catalogs:
     eslint: ^10.17.0
     eslint-config-prettier: ^10.1.8
     eslint-plugin-vue: ^10.14.0
-    globals: ^17.4.0
+    globals: ^17.15.1
     typescript-eslint: ^8.77.0
     vue-eslint-parser: ^10.4.0
   react:
-    '@vitejs/plugin-react': ^6.0.1
+    '@vitejs/plugin-react': ^6.4.0
     react: ^19.2.4
     react-dom: ^19.2.4
     react-router: ^7.18.8
@@ -38,7 +38,7 @@ catalogs:
     solid-js: ^1.9.5
   vue:
     '@unhead/vue': ^3.4.0
-    '@vitejs/plugin-vue': ^6.0.5
+    '@vitejs/plugin-vue': ^6.1.2
     vue: ^3.5.47
     vue-router: ^5.7.6
 

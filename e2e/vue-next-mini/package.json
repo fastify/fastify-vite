@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@fastify/vite": "workspace:^",
-    "@vue/server-renderer": "^3.5.13",
+    "@vue/server-renderer": "^3.5.48",
     "devalue": "catalog:",
     "fastify": "catalog:",
     "vue": "catalog:vue",
