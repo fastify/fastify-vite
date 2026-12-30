@@ -11,7 +11,7 @@
   "dependencies": {
     "@fastify/react": "workspace:^",
     "@fastify/vite": "workspace:^",
-    "@unhead/react": "^2.1.13",
+    "@unhead/react": "catalog:react",
     "fastify": "catalog:",
     "history": "^5.3.0",
     "minipass": "^7.1.3",
